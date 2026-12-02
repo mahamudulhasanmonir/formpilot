@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FormPilot</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body{width:360px}
+  .top{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+  .top h1{font-size:17px;letter-spacing:-.2px}
+  .top .sub{font-size:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 14px 12px;padding:14px;box-shadow:var(--shadow)}
+  .site{display:flex;align-items:center;gap:12px}
+  .site .t{flex:1;min-width:0}
+  .site .t b{display:block}
+  .site .t span{font-size:12px;word-break:break-all}
+  label.l{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .prof{display:flex;gap:8px}
+  .meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px 12px}
+  .actions .btn{padding:12px}
+  .status{margin:0 14px 12px;font-size:12.5px;text-align:center}
+  .banner{margin:0 14px 12px;padding:10px 12px;border-radius:12px;background:#fff6e5;color:#8a5a00;font-size:12.5px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  @media (prefers-color-scheme:dark){.banner{background:#3a2d10;color:#ffd58a}}
+  .foot{display:flex;justify-content:space-between;padding:4px 16px 14px;font-size:12.5px}
+  .foot a{color:var(--accent);cursor:pointer;text-decoration:none;font-weight:600}
+  .newbox{margin-top:10px;display:grid;gap:8px}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo">F</div>
+    <div><h1>FormPilot</h1><div class="sub muted">Fill forms in one click</div></div>
+  </div>
+
+  <div class="card site">
+    <div class="t"><b>Enable on this site</b><span id="host" class="muted">…</span></div>
+    <label class="switch"><input type="checkbox" id="enable"><span></span></label>
+  </div>
+
+  <div class="banner hidden" id="pendingBanner">
+    <span>Unsaved form data from your last submit.</span>
+    <button class="btn sm primary" id="pendingBtn">Review &amp; save</button>
+  </div>
+
+  <div class="card">
+    <label class="l" for="profile">Active profile</label>
+    <div class="prof">
+      <select id="profile"></select>
+      <button class="btn sm" id="newBtn" title="New profile">+ New</button>
+    </div>
+    <div class="newbox hidden" id="newBox">
+      <input type="text" id="newName" placeholder="Profile name">
+      <select id="newCat"></select>
+      <button class="btn primary sm" id="createBtn">Create profile</button>
+    </div>
+    <div class="meta"><span class="dot" id="catDot"></span><span id="catName" class="muted"></span><span style="flex:1"></span><span class="chip" id="count">0 fields</span></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="fillBtn">Fill this form</button>
+    <button class="btn" id="saveBtn">Save this form</button>
+  </div>
+  <div class="status muted" id="status"></div>
+
+  <div class="foot">
+    <a id="manage">Manage profiles</a>
+    <a id="export">Export backup</a>
+  </div>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

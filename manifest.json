@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "FormPilot - Smart Form Autofill",
+  "version": "1.0.0",
+  "description": "Save your details into profiles (government job, private job, anything) and autofill any web form. 100% local, with export and import.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "FormPilot",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["common.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "fill-form": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "Fill this form with the active profile"
+    },
+    "save-form": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Save this form's data to a profile"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
